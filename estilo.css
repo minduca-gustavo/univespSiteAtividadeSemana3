@@ -1,0 +1,202 @@
+/* ============================================
+   TOKENS
+   Paleta "bússola": azul-noite de fundo do masthead,
+   dourado de destaque (bússola/diploma), vermelho-telha
+   pra chamadas de vídeo/ação, papel levemente amarelado
+   pro corpo — clima de jornal de boas-vindas, não de app.
+   ============================================ */
+:root {
+  --cor-noite: #10233F;
+  --cor-noite-2: #16305A;
+  --cor-dourado: #E8A93B;
+  --cor-telha: #D5573B;
+  --cor-papel: #F6F3EA;
+  --cor-papel-2: #ECE7D8;
+  --cor-tinta: #1B1B1B;
+  --cor-tinta-suave: #4A4A46;
+
+  --fonte-titulo: "Fraunces", Georgia, serif;
+  --fonte-texto: "IBM Plex Sans", system-ui, sans-serif;
+  --fonte-utilitaria: "IBM Plex Mono", monospace;
+
+  --borda-radius: 3px;
+  --largura-max: 960px;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: local("Georgia");
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cor-papel);
+  color: var(--cor-tinta);
+  font-family: var(--fonte-texto);
+  line-height: 1.55;
+}
+
+/* ============================================
+   MASTHEAD — cabeçalho estilo capa de jornal/portal
+   ============================================ */
+.masthead {
+  background: var(--cor-noite);
+  color: var(--cor-papel);
+  padding: 1.25rem 1.5rem 0;
+}
+
+.masthead-topo {
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--fonte-utilitaria);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-dourado);
+  border-bottom: 1px solid rgba(232, 169, 59, 0.3);
+  padding-bottom: 0.5rem;
+}
+
+.masthead-titulo {
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding: 1.5rem 0 1rem;
+  border-bottom: 3px double rgba(246, 243, 234, 0.35);
+}
+
+.masthead-titulo h1 {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 600;
+  margin: 0;
+}
+
+.masthead-subtitulo {
+  margin: 0.35rem 0 0;
+  font-style: italic;
+  color: var(--cor-papel-2);
+  opacity: 0.85;
+}
+
+.masthead-nav {
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 0;
+  font-family: var(--fonte-utilitaria);
+  font-size: 0.85rem;
+}
+
+.masthead-nav a {
+  color: var(--cor-papel);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 2px;
+}
+
+.masthead-nav a:hover,
+.masthead-nav a:focus-visible {
+  border-bottom-color: var(--cor-dourado);
+}
+
+/* ============================================
+   CONTEÚDO
+   ============================================ */
+#conteudo {
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+.titulo {
+  font-family: var(--fonte-titulo);
+  color: var(--cor-noite);
+  border-left: 4px solid var(--cor-dourado);
+  padding-left: 0.75rem;
+  margin: 2.5rem 0 1rem;
+}
+
+.texto {
+  color: var(--cor-tinta-suave);
+  max-width: 68ch;
+}
+
+/* seção dividida em N colunas — gerada por criaSecaoDividida() */
+.secao-dividida {
+  display: grid;
+  grid-template-columns: repeat(var(--colunas, 2), 1fr);
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+@media (max-width: 640px) {
+  .secao-dividida { grid-template-columns: 1fr; }
+}
+
+.secao-coluna {
+  background: var(--cor-papel-2);
+  border: 1px solid rgba(27, 27, 27, 0.08);
+  border-radius: var(--borda-radius);
+  padding: 1.25rem;
+}
+
+.secao-coluna .titulo {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+/* botão */
+.botao {
+  display: inline-block;
+  background: var(--cor-telha);
+  color: var(--cor-papel);
+  border: none;
+  font-family: var(--fonte-utilitaria);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--borda-radius);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.botao:hover { background: #b8442c; }
+.botao:active { transform: translateY(1px); }
+.botao:focus-visible {
+  outline: 2px solid var(--cor-dourado);
+  outline-offset: 2px;
+}
+
+/* vídeo */
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  aspect-ratio: 16 / 9;
+  margin: 1.25rem 0;
+  border-radius: var(--borda-radius);
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(16, 35, 63, 0.18);
+}
+
+.video-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* rodapé */
+.rodape {
+  background: var(--cor-noite);
+  color: var(--cor-papel-2);
+  text-align: center;
+  font-size: 0.85rem;
+  padding: 1.5rem;
+}
